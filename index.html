@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5fb">
+  <meta name="description" content="Project LUMI – egy tanulást segítő, interaktív robot fejlesztése.">
+  <title>Project LUMI | Learn. Understand. Master. Improve.</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="background-glow"></div>
+  <div id="sparkleContainer" aria-hidden="true"></div>
+
+  <header class="header">
+    <a href="#home" class="logo">✦ LUMI</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menü">☰</button>
+
+    <nav class="navigation" id="navigation">
+      <a href="#about">A projektről</a>
+      <a href="#idea">Az ötlet</a>
+      <a href="#background">Háttér</a>
+      <a href="#features">Funkciók</a>
+      <a href="#hardware">Hardver</a>
+      <a href="#development">Fejlesztés</a>
+      <a href="#survey">Kérdőív</a>
+    </nav>
+
+    <button class="music-button" id="musicButton">♫ Jazz: KI</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          Egy újfajta tanulási élmény
+        </div>
+
+        <h1>PROJECT <span>LUMI</span></h1>
+        <h2>Learn. Understand. Master. Improve.</h2>
+
+        <p>
+          Egy interaktív tanulást segítő robot, amely nem helyettesíti
+          az embert, hanem támogatja a tanulás folyamatát.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#about" class="primary-button">Fedezd fel a projektet →</a>
+          <a href="#features" class="secondary-button">Mit tud LUMI?</a>
+        </div>
+
+        <div class="hero-note">✦ Tanulás · Technológia · Támogatás</div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="robot-glow"></div>
+        <img
+          src="./LUMI_robot.webp"
+          alt="A Project LUMI robot látványterve"
+          class="hero-robot"
+        >
+
+        <div class="floating-card card-one">♡ Tanulástámogatás</div>
+        <div class="floating-card card-two">✦ Egyéni fejlődés</div>
+        <div class="floating-card card-three">⌘ Robotika</div>
+      </div>
+
+      <div class="scroll-indicator">
+        Görgess lejjebb <span>↓</span>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading reveal">
+        <span class="section-label">01 / ISMERD MEG</span>
+        <h2>Mi az a <span>Project LUMI?</span></h2>
+        <p>
+          Egy ötletből induló fejlesztés, amely a technológiát
+          a tanulás és az emberi támogatás szolgálatába állítja.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h3>Nem csak egy robot.</h3>
+          <p>
+            A Project LUMI egy olyan tanulást segítő robot koncepciója,
+            amely képes lehet megfigyelni a tanulási szokásokat,
+            támogatni a feladatok megoldását és segíteni a tanulási
+            folyamat megszervezését.
+          </p>
+          <p>
+            A cél egy olyan interaktív társ létrehozása, amely
+            alkalmazkodik a felhasználó igényeihez, és segít kialakítani
+            egy tudatosabb tanulási rutint.
+          </p>
+          <p>
+            LUMI nem egy tanár vagy szakember helyettesítője.
+            A feladata az, hogy kiegészítő segítséget nyújtson
+            a mindennapokban.
+          </p>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-icon">✧</div>
+          <h3>A név jelentése</h3>
+          <div class="acronym">
+            <p><b>L</b>earn</p>
+            <p><b>U</b>nderstand</p>
+            <p><b>M</b>aster</p>
+            <p><b>I</b>mprove</p>
+          </div>
+          <p class="small-text">
+            Tanulj. Értsd meg. Sajátítsd el. Fejlődj.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="idea">
+      <div class="section-heading reveal">
+        <span class="section-label">02 / A KEZDETEK</span>
+        <h2>Hogyan kezdődött <span>minden?</span></h2>
+        <p>
+          Egy egyszerű kérdésből született meg a koncepció:
+          hogyan lehetne a robotikát a tanulás szolgálatába állítani?
+        </p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-marker">01</div>
+          <div class="timeline-content">
+            <span class="timeline-date">Az ötlet megszületése</span>
+            <h3>A probléma felismerése</h3>
+            <p>
+              A tanulás mindenki számára más kihívásokat jelent.
+              Felmerült az igény egy olyan eszközre, amely segít
+              a rendszerezésben, a motiváció fenntartásában
+              és a tanulási szokások kialakításában.
+            </p>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker">02</div>
+          <div class="timeline-content">
+            <span class="timeline-date">A tervezés</span>
+            <h3>A LUMI koncepciója</h3>
+            <p>
+              Megszületett a robot neve, a célkitűzés,
+              a lehetséges funkciók és a hardveres
+              megvalósítás első terve.
+            </p>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker">03</div>
+          <div class="timeline-content">
+            <span class="timeline-date">Az első prototípus</span>
+            <h3>Robotika és programozás</h3>
+            <p>
+              A LEGO SPIKE elemekkel és Python programozással
+              elkészült az első kísérleti változat, amely már
+              képes volt akadályokat érzékelni és kikerülni.
+            </p>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker">04</div>
+          <div class="timeline-content">
+            <span class="timeline-date">A következő lépés</span>
+            <h3>A Raspberry Pi alapú rendszer</h3>
+            <p>
+              A végleges koncepció alapját egy Raspberry Pi
+              vezérlőegység adja, amely lehetőséget biztosít
+              a robot funkcióinak továbbfejlesztésére.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="background">
+      <div class="section-heading reveal">
+        <span class="section-label">03 / SZAKMAI HÁTTÉR</span>
+        <h2>A tanulás <span>tudománya</span></h2>
+        <p>
+          A LUMI koncepciója nem kizárólag technológiai fejlesztés:
+          fontos része a tanulás pszichológiai és pedagógiai
+          hátterének megértése is.
+        </p>
+      </div>
+
+      <div class="concept-grid">
+        <article class="concept-card reveal">
+          <div class="concept-icon">🧠</div>
+          <h3>Metakogníció</h3>
+          <p>
+            A saját gondolkodási és tanulási folyamatok felismerése,
+            megértése és tudatos szabályozása.
+          </p>
+        </article>
+
+        <article class="concept-card reveal">
+          <div class="concept-icon">📚</div>
+          <h3>Önszabályozó tanulás</h3>
+          <p>
+            A tanulási célok meghatározása, a haladás követése
+            és a tanulási módszerek alakítása.
+          </p>
+        </article>
+
+        <article class="concept-card reveal">
+          <div class="concept-icon">🌈</div>
+          <h3>UDL – Univerzális tervezés</h3>
+          <p>
+            A különböző tanulási igények figyelembevétele,
+            többféle hozzáférési és tanulási lehetőség biztosításával.
+          </p>
+        </article>
+
+        <article class="concept-card reveal">
+          <div class="concept-icon">♡</div>
+          <h3>Motiváció és jóllét</h3>
+          <p>
+            A tanulási folyamat során fontos a megfelelő tempó,
+            a pihenés, a visszajelzés és a motiváció.
+          </p>
+        </article>
+      </div>
+
+      <div class="accessibility-box reveal">
+        <div class="accessibility-icon">♿</div>
+        <div>
+          <h3>Hozzáférhetőség mindenkinek</h3>
+          <p>
+            A projekt egyik fontos célja, hogy a későbbi fejlesztések
+            során különböző tanulási igényekhez is alkalmazkodni tudjon.
+            Ilyen lehet például a felolvasás, a Braille-támogatás,
+            a helyesírási segítség és az egyéni beállítások lehetősége.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-heading reveal">
+        <span class="section-label">04 / MIT TUDHAT LUMI?</span>
+        <h2>A tervezett <span>funkciók</span></h2>
+        <p>
+          A cél egy több területen használható,
+          személyre szabható tanulási segédeszköz.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon">⏱</div>
+          <h3>Pomodoro időzítő</h3>
+          <p>
+            Tanulási és pihenési időszakok követése,
+            valamint emlékeztetők biztosítása.
+          </p>
+          <span class="feature-tag">Időgazdálkodás</span>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">📖</div>
+          <h3>Tanulási segítség</h3>
+          <p>
+            Segítség a feladatok megértésében,
+            a helyesírásban és a tananyag feldolgozásában.
+          </p>
+          <span class="feature-tag">Oktatás</span>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">📊</div>
+          <h3>Haladás követése</h3>
+          <p>
+            A tanulási idő, a feladatok és az önértékelésen
+            alapuló haladás nyomon követése.
+          </p>
+          <span class="feature-tag">Fejlődés</span>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">💬</div>
+          <h3>Interaktív kommunikáció</h3>
+          <p>
+            Kommunikáció a felhasználóval,
+            kérdések megválaszolása és visszajelzés.
+          </p>
+          <span class="feature-tag">Kapcsolat</span>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">♡</div>
+          <h3>Hangulatkövetés</h3>
+          <p>
+            A felhasználó által megadott hangulat és közérzet
+            rögzítése, a tanulási rutin támogatása érdekében.
+          </p>
+          <span class="feature-tag">Önreflexió</span>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">💧</div>
+          <h3>Egészséges szokások</h3>
+          <p>
+            Emlékeztetők a pihenésre, folyadékbevitelre
+            és a rendszeres szünetekre.
+          </p>
+          <span class="feature-tag">Mindennapok</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="hardware">
+      <div class="section-heading reveal">
+        <span class="section-label">05 / A ROBOT FELÉPÍTÉSE</span>
+        <h2>A <span>hardver</span></h2>
+        <p>
+          A fizikai robot és a működéséhez szükséges
+          elektronikai alkatrészek.
+        </p>
+      </div>
+
+      <div class="hardware-grid">
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">🧩</div>
+          <h3>LEGO WALL-E készlet</h3>
+          <p>
+            A robot külső teste és mechanikai felépítése.
+            A cél egy kompakt, WALL-E ihlette megjelenés.
+          </p>
+        </article>
+
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">🍓</div>
+          <h3>Raspberry Pi</h3>
+          <p>
+            A rendszer központi vezérlőegysége, amely a programok
+            és a csatlakoztatott perifériák működését irányítja.
+          </p>
+        </article>
+
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">🖥</div>
+          <h3>Kijelző</h3>
+          <p>
+            A robot arckifejezéseinek, állapotának
+            és visszajelzéseinek megjelenítésére.
+          </p>
+        </article>
+
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">🔊</div>
+          <h3>Hangszóró és mikrofon</h3>
+          <p>
+            A hangalapú kommunikáció és a hangjelzések
+            megvalósításához.
+          </p>
+        </article>
+
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">📡</div>
+          <h3>Szenzorok</h3>
+          <p>
+            A környezet érzékeléséhez és a robot későbbi
+            interaktív funkcióinak bővítéséhez.
+          </p>
+        </article>
+
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">🔋</div>
+          <h3>Tápellátás</h3>
+          <p>
+            A Raspberry Pi és a további elektronikai
+            alkatrészek megfelelő energiaellátása.
+          </p>
+        </article>
+      </div>
+
+      <div class="hardware-note reveal">
+        ✦ A végleges alkatrészlista és az egyes modulok pontos
+        csatlakoztatása a prototípus fejlesztése során kerül meghatározásra.
+      </div>
+    </section>
+
+    <section class="section" id="software">
+      <div class="section-heading reveal">
+        <span class="section-label">06 / PROGRAMOZÁS</span>
+        <h2>A <span>szoftveres háttér</span></h2>
+        <p>
+          A robot működését és a későbbi digitális szolgáltatásokat
+          különálló, egymással kommunikáló rendszerek alkothatják.
+        </p>
+      </div>
+
+      <div class="software-layout">
+        <div class="software-main reveal">
+          <div class="software-icon">⌘</div>
+          <h3>Python</h3>
+          <p>
+            A robot vezérlésének, a szenzorok kezelésének
+            és az egyes funkciók programozásának alapja.
+          </p>
+        </div>
+
+        <div class="software-side">
+          <div class="software-small reveal">
+            <span>🌐</span>
+            <div>
+              <h3>HTML / CSS</h3>
+              <p>A webes felület kialakítása.</p>
+            </div>
+          </div>
+
+          <div class="software-small reveal">
+            <span>⚙</span>
+            <div>
+              <h3>JavaScript</h3>
+              <p>Interaktív webes funkciók.</p>
+            </div>
+          </div>
+
+          <div class="software-small reveal">
+            <span>🔗</span>
+            <div>
+              <h3>Kommunikáció</h3>
+              <p>A robot és a digitális felület összekapcsolása.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="development">
+      <div class="section-heading reveal">
+        <span class="section-label">07 / HOL TARTUNK?</span>
+        <h2>A fejlesztés <span>állapota</span></h2>
+        <p>
+          A projekt folyamatosan fejlődik.
+          A jelenlegi eredmények jelentik az alapot a további megvalósításhoz.
+        </p>
+      </div>
+
+      <div class="development-card reveal">
+        <div class="development-status">
+          <span class="status-dot"></span>
+          Prototípus-fejlesztés
+        </div>
+
+        <h3>Az első működő lépések</h3>
+        <p>
+          A jelenlegi kísérleti prototípus LEGO SPIKE alkatrészekből
+          épült, Python programozással. Már képes akadályok
+          érzékelésére és kikerülésére.
+        </p>
+
+        <div class="progress-list">
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Koncepció és tervezés</span>
+              <span>Kész</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill complete"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Első prototípus</span>
+              <span>Elkészült</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill complete"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Raspberry Pi rendszer</span>
+              <span>Fejlesztés alatt</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ongoing"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Végleges robot</span>
+              <span>Tervezett</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill planned"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="progress-disclaimer">
+          A folyamatjelzők szemléltető jellegűek, nem mérési eredmények.
+        </p>
+      </div>
+    </section>
+
+    <section class="section survey-section" id="survey">
+      <div class="survey-card reveal">
+        <div class="survey-decoration">✦</div>
+        <span class="section-label">08 / A TE VÉLEMÉNYED IS SZÁMÍT</span>
+        <h2>Segíts megalkotni <span>LUMI-t!</span></h2>
+
+        <p>
+          A fejlesztés során fontos megismerni a tanulók tapasztalatait,
+          szokásait és igényeit. A kérdőív kitöltésével hozzájárulhatsz
+          ahhoz, hogy a robot valódi problémákra kínáljon megoldást.
+        </p>
+
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdgWr-iP8YlI56cC7Wt2KdvYpMaTydU8TnahzzD977-NrYXRw/viewform?usp=header"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="primary-button"
+        >
+          Kérdőív kitöltése →
+        </a>
+
+        <div class="survey-small">
+          Köszönöm, hogy időt szánsz a projektre! ♡
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="section-heading reveal">
+        <span class="section-label">09 / TOVÁBBI INFORMÁCIÓK</span>
+        <h2>Felhasznált <span>források</span></h2>
+        <p>
+          A projekt szakmai hátterének és technológiai
+          megvalósításának tanulmányozásához.
+        </p>
+      </div>
+
+      <div class="sources-list reveal">
+        <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition"
+           target="_blank" rel="noopener noreferrer">
+          <span>01</span>
+          <div>
+            <strong>Education Endowment Foundation</strong>
+            <small>Metacognition and Self-Regulated Learning</small>
+          </div>
+          <b>↗</b>
+        </a>
+
+        <a href="https://udlguidelines.cast.org/"
+           target="_blank" rel="noopener noreferrer">
+          <span>02</span>
+          <div>
+            <strong>CAST</strong>
+            <small>Universal Design for Learning Guidelines</small>
+          </div>
+          <b>↗</b>
+        </a>
+
+        <a href="https://www.raspberrypi.com/documentation/"
+           target="_blank" rel="noopener noreferrer">
+          <span>03</span>
+          <div>
+            <strong>Raspberry Pi Documentation</strong>
+            <small>Hivatalos műszaki dokumentáció</small>
+          </div>
+          <b>↗</b>
+        </a>
+
+        <a href="https://www.python.org/doc/"
+           target="_blank" rel="noopener noreferrer">
+          <span>04</span>
+          <div>
+            <strong>Python Documentation</strong>
+            <small>Hivatalos Python dokumentáció</small>
+          </div>
+          <b>↗</b>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="footer-logo">✦ PROJECT LUMI</a>
+    <p>Learn. Understand. Master. Improve.</p>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> Vastag Beáta · Project LUMI</span>
+      <span>Készült: Törődésből és szeretetből. ♡</span>
+    </div>
+
+    <button class="footer-music" id="footerMusicButton">
+      ♫ Jazz be / ki
+    </button>
+  </footer>
+
+  <!-- PIXEL ART MACSKA -->
+  <div class="cursor-cat" id="cursorCat" aria-hidden="true">
+    <svg class="pixel-cat" viewBox="0 0 64 48"
+         xmlns="http://www.w3.org/2000/svg"
+         shape-rendering="crispEdges">
+      <g class="cat-tail">
+        <rect x="8" y="24" width="12" height="7" fill="#7951a8"/>
+        <rect x="5" y="18" width="9" height="8" fill="#7951a8"/>
+        <rect x="8" y="12" width="8" height="8" fill="#7951a8"/>
+        <rect x="10" y="12" width="5" height="4" fill="#f3b5d7"/>
+      </g>
+
+      <rect x="15" y="19" width="30" height="17" fill="#a77bd1"/>
+      <rect x="21" y="14" width="21" height="9" fill="#a77bd1"/>
+      <rect x="19" y="22" width="25" height="9" fill="#c69be4"/>
+
+      <rect x="38" y="8" width="17" height="17" fill="#a77bd1"/>
+      <rect x="40" y="3" width="7" height="9" fill="#a77bd1"/>
+      <rect x="50" y="3" width="7" height="9" fill="#a77bd1"/>
+      <rect x="42" y="6" width="3" height="4" fill="#f3b5d7"/>
+      <rect x="52" y="6" width="3" height="4" fill="#f3b5d7"/>
+
+      <rect x="43" y="15" width="3" height="3" fill="#292039"/>
+      <rect x="52" y="15" width="3" height="3" fill="#292039"/>
+      <rect x="48" y="19" width="3" height="2" fill="#f5a8d0"/>
+
+      <g class="cat-legs leg-front">
+        <rect x="37" y="34" width="6" height="8" fill="#7951a8"/>
+        <rect x="35" y="39" width="9" height="4" fill="#7951a8"/>
+      </g>
+
+      <g class="cat-legs leg-back">
+        <rect x="18" y="34" width="6" height="8" fill="#7951a8"/>
+        <rect x="16" y="39" width="9" height="4" fill="#7951a8"/>
+      </g>
+
+      <rect x="28" y="24" width="4" height="4" fill="#f5b5dc"/>
+    </svg>
+  </div>
+</body>
+</html>
