@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hu">
 <head>
@@ -6,17 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff5fb">
   <meta name="description" content="Project LUMI – egy tanulást segítő, interaktív robot fejlesztése.">
-  <title>Project LUMI | Learn. Understand. Master. Improve.</title>
+
+  <title>🤖 Project LUMI – Learning Companion</title>
+
+  <link rel="icon" type="image/png" sizes="128x128" href="./favicon.png">
+  <link rel="shortcut icon" href="./favicon.png">
   <link rel="stylesheet" href="./style.css">
+
   <script src="./script.js" defer></script>
 </head>
+
 <body>
   <div class="background-glow"></div>
   <div id="sparkleContainer" aria-hidden="true"></div>
 
   <header class="header">
     <a href="#home" class="logo">✦ LUMI</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menü">☰</button>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Menü megnyitása"
+      aria-expanded="false"
+      aria-controls="navigation"
+    >☰</button>
 
     <nav class="navigation" id="navigation">
       <a href="#about">A projektről</a>
@@ -28,10 +41,13 @@
       <a href="#survey">Kérdőív</a>
     </nav>
 
-    <button class="music-button" id="musicButton">♫ Jazz: KI</button>
+    <button class="music-button" id="musicButton" type="button" aria-pressed="false">
+      ♫ Jazz: KI
+    </button>
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero" id="home">
       <div class="hero-content">
         <div class="eyebrow">
@@ -57,6 +73,7 @@
 
       <div class="hero-visual">
         <div class="robot-glow"></div>
+
         <img
           src="./LUMI_robot.webp"
           alt="A Project LUMI robot látványterve"
@@ -73,6 +90,7 @@
       </div>
     </section>
 
+    <!-- A PROJEKTRŐL -->
     <section class="section" id="about">
       <div class="section-heading reveal">
         <span class="section-label">01 / ISMERD MEG</span>
@@ -86,17 +104,20 @@
       <div class="about-grid">
         <div class="about-text reveal">
           <h3>Nem csak egy robot.</h3>
+
           <p>
             A Project LUMI egy olyan tanulást segítő robot koncepciója,
             amely képes lehet megfigyelni a tanulási szokásokat,
             támogatni a feladatok megoldását és segíteni a tanulási
             folyamat megszervezését.
           </p>
+
           <p>
             A cél egy olyan interaktív társ létrehozása, amely
             alkalmazkodik a felhasználó igényeihez, és segít kialakítani
             egy tudatosabb tanulási rutint.
           </p>
+
           <p>
             LUMI nem egy tanár vagy szakember helyettesítője.
             A feladata az, hogy kiegészítő segítséget nyújtson
@@ -107,12 +128,14 @@
         <div class="info-card reveal">
           <div class="info-icon">✧</div>
           <h3>A név jelentése</h3>
+
           <div class="acronym">
             <p><b>L</b>earn</p>
             <p><b>U</b>nderstand</p>
             <p><b>M</b>aster</p>
             <p><b>I</b>mprove</p>
           </div>
+
           <p class="small-text">
             Tanulj. Értsd meg. Sajátítsd el. Fejlődj.
           </p>
@@ -120,6 +143,7 @@
       </div>
     </section>
 
+    <!-- AZ ÖTLET -->
     <section class="section" id="idea">
       <div class="section-heading reveal">
         <span class="section-label">02 / A KEZDETEK</span>
@@ -186,6 +210,7 @@
       </div>
     </section>
 
+    <!-- SZAKMAI HÁTTÉR -->
     <section class="section" id="background">
       <div class="section-heading reveal">
         <span class="section-label">03 / SZAKMAI HÁTTÉR</span>
@@ -249,6 +274,7 @@
       </div>
     </section>
 
+    <!-- FUNKCIÓK -->
     <section class="section" id="features">
       <div class="section-heading reveal">
         <span class="section-label">04 / MIT TUDHAT LUMI?</span>
@@ -322,6 +348,7 @@
       </div>
     </section>
 
+    <!-- HARDVER -->
     <section class="section" id="hardware">
       <div class="section-heading reveal">
         <span class="section-label">05 / A ROBOT FELÉPÍTÉSE</span>
@@ -394,6 +421,7 @@
       </div>
     </section>
 
+    <!-- SZOFTVER -->
     <section class="section" id="software">
       <div class="section-heading reveal">
         <span class="section-label">06 / PROGRAMOZÁS</span>
@@ -442,6 +470,7 @@
       </div>
     </section>
 
+    <!-- FEJLESZTÉS -->
     <section class="section" id="development">
       <div class="section-heading reveal">
         <span class="section-label">07 / HOL TARTUNK?</span>
@@ -513,6 +542,7 @@
       </div>
     </section>
 
+    <!-- KÉRDŐÍV -->
     <section class="section survey-section" id="survey">
       <div class="survey-card reveal">
         <div class="survey-decoration">✦</div>
@@ -540,6 +570,7 @@
       </div>
     </section>
 
+    <!-- FORRÁSOK -->
     <section class="section" id="sources">
       <div class="section-heading reveal">
         <span class="section-label">09 / TOVÁBBI INFORMÁCIÓK</span>
@@ -551,8 +582,11 @@
       </div>
 
       <div class="sources-list reveal">
-        <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition"
-           target="_blank" rel="noopener noreferrer">
+        <a
+          href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span>01</span>
           <div>
             <strong>Education Endowment Foundation</strong>
@@ -561,8 +595,11 @@
           <b>↗</b>
         </a>
 
-        <a href="https://udlguidelines.cast.org/"
-           target="_blank" rel="noopener noreferrer">
+        <a
+          href="https://udlguidelines.cast.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span>02</span>
           <div>
             <strong>CAST</strong>
@@ -571,8 +608,11 @@
           <b>↗</b>
         </a>
 
-        <a href="https://www.raspberrypi.com/documentation/"
-           target="_blank" rel="noopener noreferrer">
+        <a
+          href="https://www.raspberrypi.com/documentation/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span>03</span>
           <div>
             <strong>Raspberry Pi Documentation</strong>
@@ -581,8 +621,11 @@
           <b>↗</b>
         </a>
 
-        <a href="https://www.python.org/doc/"
-           target="_blank" rel="noopener noreferrer">
+        <a
+          href="https://www.python.org/doc/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span>04</span>
           <div>
             <strong>Python Documentation</strong>
@@ -594,6 +637,7 @@
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
     <a href="#home" class="footer-logo">✦ PROJECT LUMI</a>
     <p>Learn. Understand. Master. Improve.</p>
@@ -603,16 +647,19 @@
       <span>Készült: Törődésből és szeretetből. ♡</span>
     </div>
 
-    <button class="footer-music" id="footerMusicButton">
+    <button class="footer-music" id="footerMusicButton" type="button" aria-pressed="false">
       ♫ Jazz be / ki
     </button>
   </footer>
 
   <!-- PIXEL ART MACSKA -->
   <div class="cursor-cat" id="cursorCat" aria-hidden="true">
-    <svg class="pixel-cat" viewBox="0 0 64 48"
-         xmlns="http://www.w3.org/2000/svg"
-         shape-rendering="crispEdges">
+    <svg
+      class="pixel-cat"
+      viewBox="0 0 64 48"
+      xmlns="http://www.w3.org/2000/svg"
+      shape-rendering="crispEdges"
+    >
       <g class="cat-tail">
         <rect x="8" y="24" width="12" height="7" fill="#7951a8"/>
         <rect x="5" y="18" width="9" height="8" fill="#7951a8"/>

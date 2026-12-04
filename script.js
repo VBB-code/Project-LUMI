@@ -1,25 +1,72 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
+  // ==========================================
+  // BEÁLLÍTÁSOK
+  // ==========================================
+
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  // ==========================================
   // MOBILMENÜ
+  // ==========================================
 
   const menuToggle = document.getElementById("menuToggle");
   const navigation = document.getElementById("navigation");
 
   if (menuToggle && navigation) {
+
     menuToggle.addEventListener("click", () => {
-      navigation.classList.toggle("active");
+
+      const isOpen = navigation.classList.toggle("active");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Menü bezárása" : "Menü megnyitása"
+      );
+
+      menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
     navigation.querySelectorAll("a").forEach(link => {
+
       link.addEventListener("click", () => {
+
         navigation.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Menü megnyitása");
+        menuToggle.textContent = "☰";
+
       });
+
+    });
+
+    document.addEventListener("click", event => {
+
+      const clickedInsideMenu =
+        navigation.contains(event.target) ||
+        menuToggle.contains(event.target);
+
+      if (!clickedInsideMenu) {
+
+        navigation.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Menü megnyitása");
+        menuToggle.textContent = "☰";
+
+      }
+
     });
   }
 
 
+  // ==========================================
   // AKTUÁLIS ÉV
+  // ==========================================
 
   const year = document.getElementById("currentYear");
 
@@ -28,43 +75,73 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
+  // ==========================================
   // GÖRGETÉSI ANIMÁCIÓK
+  // ==========================================
 
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+
+    const revealObserver = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
     });
-  }, {
-    threshold: 0.12
-  });
 
-  document.querySelectorAll(".reveal").forEach(el => {
-    revealObserver.observe(el);
-  });
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    // Régebbi böngészőknél is látható marad a tartalom.
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
+
+  }
 
 
+  // ==========================================
   // PIXEL ART MACSKA
+  // ==========================================
 
   const cat = document.getElementById("cursorCat");
 
   const touchDevice =
-    matchMedia("(hover: none)").matches ||
+    (window.matchMedia &&
+      window.matchMedia("(hover: none)").matches) ||
     navigator.maxTouchPoints > 0;
 
-  if (cat && !touchDevice) {
+  if (cat && !touchDevice && !prefersReducedMotion) {
 
     let targetX = -200;
     let targetY = -200;
+
     let x = -200;
     let y = -200;
 
     let lastMouseX = null;
     let stopTimer = null;
+    let animationFrame = null;
+
+    let mouseIsInside = true;
 
     document.addEventListener("mousemove", event => {
+
+      mouseIsInside = true;
 
       if (lastMouseX !== null) {
 
@@ -86,7 +163,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
       } else {
+
         cat.classList.add("facing-right");
+
       }
 
       lastMouseX = event.clientX;
@@ -104,85 +183,149 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+
     document.addEventListener("mouseleave", () => {
+
+      mouseIsInside = false;
+
       cat.classList.remove("visible", "running");
+
       lastMouseX = null;
+
       clearTimeout(stopTimer);
+
     });
 
+
     function followMouse() {
+
+      if (!mouseIsInside || document.hidden) {
+        animationFrame = null;
+        return;
+      }
+
       x += (targetX - x) * 0.22;
       y += (targetY - y) * 0.22;
 
-      cat.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      cat.style.transform =
+        `translate3d(${x}px, ${y}px, 0)`;
 
-      requestAnimationFrame(followMouse);
+      animationFrame = requestAnimationFrame(followMouse);
+
     }
 
-    followMouse();
+
+    function startCatAnimation() {
+
+      if (animationFrame === null) {
+        animationFrame = requestAnimationFrame(followMouse);
+      }
+
+    }
+
+
+    startCatAnimation();
+
+
+    document.addEventListener("visibilitychange", () => {
+
+      if (document.hidden) {
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        cat.classList.remove("visible", "running");
+
+      } else {
+
+        startCatAnimation();
+
+      }
+
+    });
+
   }
 
 
+  // ==========================================
   // KATTINTÁSI CSILLÁMOK
+  // ==========================================
 
   const sparkleContainer =
     document.getElementById("sparkleContainer");
 
-  document.addEventListener("click", event => {
+  if (!prefersReducedMotion) {
 
-    if (!sparkleContainer) return;
+    document.addEventListener("click", event => {
 
-    const symbols = ["✦", "✧", "♡", "⋆"];
+      if (!sparkleContainer) return;
 
-    for (let i = 0; i < 5; i++) {
+      const symbols = ["✦", "✧", "♡", "⋆"];
 
-      const sparkle = document.createElement("span");
+      for (let i = 0; i < 5; i++) {
 
-      sparkle.className = "click-sparkle";
+        const sparkle = document.createElement("span");
 
-      sparkle.textContent =
-        symbols[Math.floor(Math.random() * symbols.length)];
+        sparkle.className = "click-sparkle";
 
-      sparkle.style.left = `${event.clientX}px`;
-      sparkle.style.top = `${event.clientY}px`;
+        sparkle.textContent =
+          symbols[Math.floor(Math.random() * symbols.length)];
 
-      sparkle.style.setProperty(
-        "--move-x",
-        `${(Math.random() - 0.5) * 90}px`
-      );
+        sparkle.style.left = `${event.clientX}px`;
+        sparkle.style.top = `${event.clientY}px`;
 
-      sparkle.style.setProperty(
-        "--move-y",
-        `${(Math.random() - 0.5) * 90}px`
-      );
+        sparkle.style.setProperty(
+          "--move-x",
+          `${(Math.random() - 0.5) * 90}px`
+        );
 
-      sparkleContainer.appendChild(sparkle);
+        sparkle.style.setProperty(
+          "--move-y",
+          `${(Math.random() - 0.5) * 90}px`
+        );
 
-      setTimeout(() => sparkle.remove(), 750);
-    }
-  });
+        sparkleContainer.appendChild(sparkle);
+
+        setTimeout(() => {
+          sparkle.remove();
+        }, 750);
+
+      }
+
+    });
+
+  }
 
 
+  // ==========================================
   // HÁTTÉRCSILLAGOK
+  // ==========================================
 
-  const starSymbols = ["✦", "✧", "⋆", "·"];
+  if (!prefersReducedMotion) {
 
-  for (let i = 0; i < 20; i++) {
+    const starSymbols = ["✦", "✧", "⋆", "·"];
 
-    const star = document.createElement("div");
+    for (let i = 0; i < 20; i++) {
 
-    star.className = "background-star";
+      const star = document.createElement("div");
 
-    star.textContent =
-      starSymbols[Math.floor(Math.random() * starSymbols.length)];
+      star.className = "background-star";
 
-    star.style.left = `${Math.random() * 100}%`;
-    star.style.top = `${Math.random() * 100}%`;
+      star.textContent =
+        starSymbols[Math.floor(Math.random() * starSymbols.length)];
 
-    star.style.fontSize = `${10 + Math.random() * 13}px`;
-    star.style.animationDelay = `${Math.random() * 6}s`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
 
-    document.body.appendChild(star);
+      star.style.fontSize = `${10 + Math.random() * 13}px`;
+      star.style.animationDelay = `${Math.random() * 6}s`;
+
+      document.body.appendChild(star);
+
+    }
+
   }
 
 
@@ -192,8 +335,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let audioContext = null;
   let masterGain = null;
+
   let musicPlaying = false;
   let schedulerTimer = null;
+
   let nextNoteTime = 0;
   let beat = 0;
   let currentBar = 0;
@@ -203,25 +348,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const swing = 0.16;
 
   const chordProgression = [
+
     {
       chord: [146.83, 174.61, 220.00, 261.63, 329.63],
       bass: [73.42, 110.00, 146.83, 110.00]
     },
+
     {
       chord: [98.00, 123.47, 146.83, 174.61, 220.00],
       bass: [49.00, 73.42, 98.00, 73.42]
     },
+
     {
       chord: [130.81, 164.81, 196.00, 246.94, 293.66],
       bass: [65.41, 98.00, 130.81, 98.00]
     },
+
     {
       chord: [110.00, 138.59, 164.81, 207.65, 261.63],
       bass: [55.00, 82.41, 110.00, 82.41]
     }
+
   ];
 
   const melodyNotes = [
+
     293.66, 349.23, 392.00, 440.00,
     493.88, 440.00, 392.00, 349.23,
     329.63, 392.00, 440.00, 523.25,
@@ -231,10 +382,13 @@ document.addEventListener("DOMContentLoaded", () => {
     523.25, 493.88, 440.00, 392.00,
     349.23, 392.00, 440.00, 493.88,
     440.00, 392.00, 349.23, 293.66
+
   ];
 
 
+  // ==========================================
   // HANGGENERÁLÁS
+  // ==========================================
 
   function createTone({
     frequency,
@@ -254,28 +408,52 @@ document.addEventListener("DOMContentLoaded", () => {
     const gain = audioContext.createGain();
     const filter = audioContext.createBiquadFilter();
 
+    const safeDuration = Math.max(0.03, duration);
+    const safeAttack = Math.min(attack, safeDuration * 0.4);
+    const safeRelease = Math.min(release, safeDuration * 0.8);
+
+    const fadeOutStart = Math.max(
+      safeAttack,
+      safeDuration - safeRelease
+    );
+
     oscillator.type = type;
-    oscillator.frequency.setValueAtTime(frequency, time);
-    oscillator.detune.setValueAtTime(detune, time);
+
+    oscillator.frequency.setValueAtTime(
+      frequency,
+      time
+    );
+
+    oscillator.detune.setValueAtTime(
+      detune,
+      time
+    );
 
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(filterFrequency, time);
 
-    gain.gain.setValueAtTime(0.0001, time);
+    filter.frequency.setValueAtTime(
+      filterFrequency,
+      time
+    );
+
+    gain.gain.setValueAtTime(
+      0.0001,
+      time
+    );
 
     gain.gain.exponentialRampToValueAtTime(
       Math.max(volume, 0.0002),
-      time + attack
+      time + safeAttack
     );
 
     gain.gain.setValueAtTime(
       Math.max(volume, 0.0002),
-      time + Math.max(attack, duration - release)
+      time + fadeOutStart
     );
 
     gain.gain.exponentialRampToValueAtTime(
       0.0001,
-      time + duration
+      time + safeDuration
     );
 
     oscillator.connect(filter);
@@ -283,11 +461,14 @@ document.addEventListener("DOMContentLoaded", () => {
     gain.connect(masterGain);
 
     oscillator.start(time);
-    oscillator.stop(time + duration + 0.03);
+    oscillator.stop(time + safeDuration + 0.03);
+
   }
 
 
+  // ==========================================
   // ZONGORA – AKKORDOK
+  // ==========================================
 
   function playPianoChord(notes, time) {
 
@@ -317,12 +498,19 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
     });
+
   }
 
 
+  // ==========================================
   // ZONGORA – DALLAM
+  // ==========================================
 
-  function playPianoNote(frequency, time, volume = 0.045) {
+  function playPianoNote(
+    frequency,
+    time,
+    volume = 0.045
+  ) {
 
     createTone({
       frequency,
@@ -334,10 +522,13 @@ document.addEventListener("DOMContentLoaded", () => {
       release: 0.27,
       filterFrequency: 3800
     });
+
   }
 
 
+  // ==========================================
   // NAGYBŐGŐ
+  // ==========================================
 
   function playBass(frequency, time) {
 
@@ -362,12 +553,19 @@ document.addEventListener("DOMContentLoaded", () => {
       release: 0.15,
       filterFrequency: 1200
     });
+
   }
 
 
+  // ==========================================
   // SZAXOFONSZERŰ DALLAM
+  // ==========================================
 
-  function playSax(frequency, time, duration = 0.32) {
+  function playSax(
+    frequency,
+    time,
+    duration = 0.32
+  ) {
 
     createTone({
       frequency,
@@ -392,10 +590,13 @@ document.addEventListener("DOMContentLoaded", () => {
       filterFrequency: 2200,
       detune: 4
     });
+
   }
 
 
+  // ==========================================
   // DOB – KICK
+  // ==========================================
 
   function playKick(time) {
 
@@ -409,22 +610,32 @@ document.addEventListener("DOMContentLoaded", () => {
       release: 0.14,
       filterFrequency: 180
     });
+
   }
 
 
+  // ==========================================
   // DOB – BRUSH
+  // ==========================================
 
-  function playBrush(time, volume = 0.025, duration = 0.12) {
+  function playBrush(
+    time,
+    volume = 0.025,
+    duration = 0.12
+  ) {
 
-    const sampleCount =
-      Math.floor(audioContext.sampleRate * duration);
+    if (!audioContext || !masterGain) return;
 
-    const buffer =
-      audioContext.createBuffer(
-        1,
-        sampleCount,
-        audioContext.sampleRate
-      );
+    const sampleCount = Math.max(
+      1,
+      Math.floor(audioContext.sampleRate * duration)
+    );
+
+    const buffer = audioContext.createBuffer(
+      1,
+      sampleCount,
+      audioContext.sampleRate
+    );
 
     const data = buffer.getChannelData(0);
 
@@ -443,6 +654,7 @@ document.addEventListener("DOMContentLoaded", () => {
     filter.Q.value = 0.7;
 
     gain.gain.setValueAtTime(volume, time);
+
     gain.gain.exponentialRampToValueAtTime(
       0.0001,
       time + duration
@@ -453,22 +665,30 @@ document.addEventListener("DOMContentLoaded", () => {
     gain.connect(masterGain);
 
     source.start(time);
+
   }
 
 
+  // ==========================================
   // DOB – CIN
+  // ==========================================
 
   function playHiHat(time) {
     playBrush(time, 0.012, 0.055);
   }
 
 
+  // ==========================================
   // ÜTEM
+  // ==========================================
 
   function scheduleBeat(time, beatNumber, barNumber) {
 
-    const chordIndex = barNumber % chordProgression.length;
-    const chordData = chordProgression[chordIndex];
+    const chordIndex =
+      barNumber % chordProgression.length;
+
+    const chordData =
+      chordProgression[chordIndex];
 
     const beatInBar = beatNumber % 4;
 
@@ -492,21 +712,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     playHiHat(time + 0.025);
 
-    const melodyPosition = (barNumber * 4 + beatNumber) % 32;
+    const melodyPosition =
+      (barNumber * 4 + beatNumber) % 32;
 
-    if (
-      melodyPosition === 2 ||
-      melodyPosition === 5 ||
-      melodyPosition === 7 ||
-      melodyPosition === 10 ||
-      melodyPosition === 13 ||
-      melodyPosition === 15 ||
-      melodyPosition === 18 ||
-      melodyPosition === 21 ||
-      melodyPosition === 23 ||
-      melodyPosition === 26 ||
-      melodyPosition === 29
-    ) {
+    const melodyPositions = [
+      2, 5, 7, 10, 13, 15,
+      18, 21, 23, 26, 29
+    ];
+
+    if (melodyPositions.includes(melodyPosition)) {
 
       const noteIndex =
         (melodyPosition + barNumber * 3) % melodyNotes.length;
@@ -517,6 +731,7 @@ document.addEventListener("DOMContentLoaded", () => {
         melodyPosition % 2 === 0 ? 0.42 : 0.27;
 
       playSax(note, time, noteDuration);
+
     }
 
     if (beatInBar === 3 && barNumber % 2 === 0) {
@@ -529,11 +744,15 @@ document.addEventListener("DOMContentLoaded", () => {
         time + beatDuration * 0.35,
         0.025
       );
+
     }
+
   }
 
 
+  // ==========================================
   // ÜTEMEZŐ
+  // ==========================================
 
   function scheduler() {
 
@@ -565,33 +784,47 @@ document.addEventListener("DOMContentLoaded", () => {
       if (beat % 4 === 0) {
         currentBar++;
       }
+
     }
+
   }
 
 
-  // GOMBOK FRISSÍTÉSE
+  // ==========================================
+  // ZENEGOMBOK FRISSÍTÉSE
+  // ==========================================
+
+  const musicButtons = [
+    document.getElementById("musicButton"),
+    document.getElementById("footerMusicButton")
+  ].filter(Boolean);
 
   function updateMusicButtons() {
 
     musicButtons.forEach(button => {
 
-      if (!button) return;
-
       button.textContent = musicPlaying
         ? "♫ Jazz: BE"
         : "♫ Jazz: KI";
 
-      button.classList.toggle("playing", musicPlaying);
+      button.classList.toggle(
+        "playing",
+        musicPlaying
+      );
 
       button.setAttribute(
         "aria-pressed",
         String(musicPlaying)
       );
+
     });
+
   }
 
 
+  // ==========================================
   // ZENE INDÍTÁSA / LEÁLLÍTÁSA
+  // ==========================================
 
   async function toggleMusic() {
 
@@ -599,82 +832,112 @@ document.addEventListener("DOMContentLoaded", () => {
       window.AudioContext || window.webkitAudioContext;
 
     if (!AudioContextClass) {
-      alert("A böngésződ nem támogatja a Web Audio API-t.");
+
+      alert(
+        "A böngésződ nem támogatja a Web Audio API-t."
+      );
+
       return;
     }
 
-    if (!audioContext) {
+    try {
 
-      audioContext = new AudioContextClass();
+      if (!audioContext) {
 
-      masterGain = audioContext.createGain();
-      masterGain.gain.value = 0.55;
-      masterGain.connect(audioContext.destination);
-    }
+        audioContext = new AudioContextClass();
 
-    if (audioContext.state === "suspended") {
-      await audioContext.resume();
-    }
+        masterGain = audioContext.createGain();
+        masterGain.gain.value = 0.0001;
 
-    if (musicPlaying) {
+        masterGain.connect(audioContext.destination);
 
-      musicPlaying = false;
+      }
 
-      clearInterval(schedulerTimer);
-      schedulerTimer = null;
+      if (audioContext.state === "suspended") {
+        await audioContext.resume();
+      }
 
-      masterGain.gain.setTargetAtTime(
-        0.0001,
-        audioContext.currentTime,
-        0.08
+      if (musicPlaying) {
+
+        musicPlaying = false;
+
+        clearInterval(schedulerTimer);
+        schedulerTimer = null;
+
+        masterGain.gain.cancelScheduledValues(
+          audioContext.currentTime
+        );
+
+        masterGain.gain.setTargetAtTime(
+          0.0001,
+          audioContext.currentTime,
+          0.08
+        );
+
+      } else {
+
+        musicPlaying = true;
+
+        masterGain.gain.cancelScheduledValues(
+          audioContext.currentTime
+        );
+
+        masterGain.gain.setValueAtTime(
+          Math.max(masterGain.gain.value, 0.0001),
+          audioContext.currentTime
+        );
+
+        masterGain.gain.setTargetAtTime(
+          0.55,
+          audioContext.currentTime,
+          0.08
+        );
+
+        nextNoteTime =
+          audioContext.currentTime + 0.08;
+
+        scheduler();
+
+        clearInterval(schedulerTimer);
+
+        schedulerTimer = setInterval(
+          scheduler,
+          25
+        );
+
+      }
+
+      updateMusicButtons();
+
+    } catch (error) {
+
+      console.error(
+        "Hiba történt a zene indításakor:",
+        error
       );
 
-      setTimeout(() => {
+      alert(
+        "A zenét most nem sikerült elindítani. Próbáld újra!"
+      );
 
-        if (!musicPlaying && masterGain) {
-          masterGain.gain.setTargetAtTime(
-            0.55,
-            audioContext.currentTime,
-            0.05
-          );
-        }
-
-      }, 250);
-
-    } else {
-
-      musicPlaying = true;
-
-      nextNoteTime = audioContext.currentTime + 0.08;
-
-      scheduler();
-
-      schedulerTimer = setInterval(scheduler, 25);
     }
 
-    updateMusicButtons();
   }
 
 
-  const musicButtons = [
-    document.getElementById("musicButton"),
-    document.getElementById("footerMusicButton")
-  ];
-
   musicButtons.forEach(button => {
-
-    if (button) {
-      button.addEventListener("click", toggleMusic);
-    }
-
+    button.addEventListener("click", toggleMusic);
   });
 
   updateMusicButtons();
 
 
+  // ==========================================
   // LUMI ROBOTKÉP ELLENŐRZÉSE
+  // ==========================================
 
-  const robotImage = document.querySelector(".hero-robot");
+  const robotImage =
+    document.querySelector(".hero-robot");
 
   if (robotImage) {
 
@@ -685,6 +948,24 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
     });
+
   }
+
+
+  // ==========================================
+  // FAVICON ELLENŐRZÉSE
+  // ==========================================
+
+  const favicon = new Image();
+
+  favicon.onerror = () => {
+
+    console.error(
+      "Nem található a favicon.png. Tedd az index.html mellé."
+    );
+
+  };
+
+  favicon.src = "./favicon.png";
 
 });
