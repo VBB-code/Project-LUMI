@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5fb">
+  <meta name="description" content="Project LUMI – the development of an interactive learning support robot.">
+  <title>Project LUMI | Learn. Understand. Master. Improve.</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="./favicon.png">
+  <link rel="stylesheet" href="./style2.css">
+  <script src="./script2.js" defer></script>
+</head>
+<body>
+  <div class="background-glow"></div>
+  <div id="sparkleContainer" aria-hidden="true"></div>
+
+  <header class="header">
+    <a href="#home" class="logo">✦ LUMI</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+    <nav class="navigation" id="navigation">
+      <a href="#about">About</a>
+      <a href="#idea">The Idea</a>
+      <a href="#background">Background</a>
+      <a href="#features">Features</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#development">Development</a>
+      <a href="#survey">Survey</a>
+    </nav>
+
+    <button class="music-button" id="musicButton">♫ Jazz: OFF</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          A new kind of learning experience
+        </div>
+
+        <h1>PROJECT <span>LUMI</span></h1>
+        <h2>Learn. Understand. Master. Improve.</h2>
+
+        <p>
+          An interactive learning support robot designed not to replace
+          people, but to support the learning process.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#about" class="primary-button">Explore the project →</a>
+          <a href="#features" class="secondary-button">What can LUMI do?</a>
+        </div>
+
+        <div class="hero-note">✦ Learning · Technology · Support</div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="robot-glow"></div>
+        <img
+          src="./LUMI_robot.webp"
+          alt="Project LUMI robot concept"
+          class="hero-robot"
+        >
+
+        <div class="floating-card card-one">♡ Learning support</div>
+        <div class="floating-card card-two">✦ Personal growth</div>
+        <div class="floating-card card-three">⌘ Robotics</div>
+      </div>
+
+      <div class="scroll-indicator">
+        Scroll down <span>↓</span>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading reveal">
+        <span class="section-label">01 / GET TO KNOW THE PROJECT</span>
+        <h2>What is <span>Project LUMI?</span></h2>
+        <p>
+          A project that puts technology at the service of learning
+          and human support.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h3>More than just a robot.</h3>
+          <p>
+            Project LUMI is the concept of a learning support robot
+            designed to observe learning habits, assist with tasks,
+            and help organise the learning process.
+          </p>
+          <p>
+            The goal is to create an interactive companion that can
+            adapt to the user's needs and help establish a more
+            conscious and effective learning routine.
+          </p>
+          <p>
+            LUMI is not intended to replace a teacher or a professional.
+            Its purpose is to provide additional support in everyday life.
+          </p>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-icon">✧</div>
+          <h3>The Meaning Behind the Name</h3>
+          <div class="acronym">
+            <p><b>L</b>earn</p>
+            <p><b>U</b>nderstand</p>
+            <p><b>M</b>aster</p>
+            <p><b>I</b>mprove</p>
+          </div>
+          <p class="small-text">
+            Learn. Understand. Master. Improve.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="idea">
+      <div class="section-heading reveal">
+        <span class="section-label">02 / THE BEGINNING</span>
+        <h2>How did it <span>all begin?</span></h2>
+        <p>
+          The concept was born from a simple question:
+          how could robotics be used to support learning?
+        </p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-marker">01</div>
+          <div class="timeline-content">
+            <span class="timeline-date">The birth of an idea</span>
+            <h3>Recognising the problem</h3>
+            <p>
+              Learning presents different challenges for everyone.
+              This raised the idea of creating a tool that could help
+              with organisation, motivation, and the development
+              of effective learning habits.
+            </p>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker">02</div>
+          <div class="timeline-content">
+            <span class="timeline-date">The planning stage</span>
+            <h3>The LUMI concept</h3>
+            <p>
+              The robot received its name, goals, possible features,
+              and the first plans for its hardware implementation.
+            </p>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker">03</div>
+          <div class="timeline-content">
+            <span class="timeline-date">The first prototype</span>
+            <h3>Robotics and programming</h3>
+            <p>
+              The first experimental version was built using LEGO SPIKE
+              components and Python programming. It was already capable
+              of detecting and avoiding obstacles.
+            </p>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker">04</div>
+          <div class="timeline-content">
+            <span class="timeline-date">The next step</span>
+            <h3>The Raspberry Pi-based system</h3>
+            <p>
+              The final concept is planned around a Raspberry Pi
+              control unit, providing a foundation for expanding
+              the robot's capabilities.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="background">
+      <div class="section-heading reveal">
+        <span class="section-label">03 / PROFESSIONAL BACKGROUND</span>
+        <h2>The science <span>of learning</span></h2>
+        <p>
+          LUMI is not exclusively a technological project.
+          Understanding the psychological and educational background
+          of learning is an equally important part of its development.
+        </p>
+      </div>
+
+      <div class="concept-grid">
+        <article class="concept-card reveal">
+          <div class="concept-icon">🧠</div>
+          <h3>Metacognition</h3>
+          <p>
+            Recognising, understanding, and consciously regulating
+            one's own thinking and learning processes.
+          </p>
+        </article>
+
+        <article class="concept-card reveal">
+          <div class="concept-icon">📚</div>
+          <h3>Self-Regulated Learning</h3>
+          <p>
+            Setting learning goals, monitoring progress,
+            and adapting learning strategies.
+          </p>
+        </article>
+
+        <article class="concept-card reveal">
+          <div class="concept-icon">🌈</div>
+          <h3>UDL – Universal Design for Learning</h3>
+          <p>
+            Taking different learning needs into account by providing
+            multiple ways to access information and learn.
+          </p>
+        </article>
+
+        <article class="concept-card reveal">
+          <div class="concept-icon">♡</div>
+          <h3>Motivation and Well-being</h3>
+          <p>
+            Maintaining an appropriate pace, taking breaks,
+            receiving feedback, and supporting motivation.
+          </p>
+        </article>
+      </div>
+
+      <div class="accessibility-box reveal">
+        <div class="accessibility-icon">♿</div>
+        <div>
+          <h3>Accessibility for Everyone</h3>
+          <p>
+            One of the project's important goals is to adapt to
+            different learning needs in future development stages.
+            Possible features include text-to-speech, Braille support,
+            spelling assistance, and personalised settings.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-heading reveal">
+        <span class="section-label">04 / WHAT CAN LUMI DO?</span>
+        <h2>Planned <span>features</span></h2>
+        <p>
+          The goal is to create a customisable learning assistant
+          that can support users in several areas.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon">⏱</div>
+          <h3>Pomodoro Timer</h3>
+          <p>
+            Tracking study and break periods,
+            while providing helpful reminders.
+          </p>
+          <span class="feature-tag">Time Management</span>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">📖</div>
+          <h3>Learning Assistance</h3>
+          <p>
+            Help with understanding tasks, spelling,
+            and processing learning materials.
+          </p>
+          <span class="feature-tag">Education</span>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">📊</div>
+          <h3>Progress Tracking</h3>
+          <p>
+            Monitoring study time, completed tasks,
+            and progress based on self-assessment.
+          </p>
+          <span class="feature-tag">Development</span>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">💬</div>
+          <h3>Interactive Communication</h3>
+          <p>
+            Communicating with the user, answering questions,
+            and providing feedback.
+          </p>
+          <span class="feature-tag">Communication</span>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">♡</div>
+          <h3>Mood Tracking</h3>
+          <p>
+            Recording the user's self-reported mood and well-being
+            to help support their learning routine.
+          </p>
+          <span class="feature-tag">Self-reflection</span>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">💧</div>
+          <h3>Healthy Habits</h3>
+          <p>
+            Reminders to rest, stay hydrated,
+            and take regular breaks.
+          </p>
+          <span class="feature-tag">Daily Life</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="hardware">
+      <div class="section-heading reveal">
+        <span class="section-label">05 / THE ROBOT'S STRUCTURE</span>
+        <h2>The <span>hardware</span></h2>
+        <p>
+          The physical robot and the electronic components
+          required for its operation.
+        </p>
+      </div>
+
+      <div class="hardware-grid">
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">🧩</div>
+          <h3>LEGO WALL-E Set</h3>
+          <p>
+            The robot's outer body and mechanical structure.
+            The goal is a compact design inspired by WALL-E.
+          </p>
+        </article>
+
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">🍓</div>
+          <h3>Raspberry Pi</h3>
+          <p>
+            The central control unit responsible for running
+            programs and managing connected peripherals.
+          </p>
+        </article>
+
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">🖥</div>
+          <h3>Display</h3>
+          <p>
+            Used to display the robot's expressions,
+            system status, and feedback.
+          </p>
+        </article>
+
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">🔊</div>
+          <h3>Speaker and Microphone</h3>
+          <p>
+            Components for voice-based communication
+            and audio notifications.
+          </p>
+        </article>
+
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">📡</div>
+          <h3>Sensors</h3>
+          <p>
+            Used to detect the environment and expand
+            the robot's future interactive capabilities.
+          </p>
+        </article>
+
+        <article class="hardware-card reveal">
+          <div class="hardware-icon">🔋</div>
+          <h3>Power Supply</h3>
+          <p>
+            Providing suitable power to the Raspberry Pi
+            and the other electronic components.
+          </p>
+        </article>
+      </div>
+
+      <div class="hardware-note reveal">
+        ✦ The final component list and the exact connections
+        between modules will be determined during prototype development.
+      </div>
+    </section>
+
+    <section class="section" id="software">
+      <div class="section-heading reveal">
+        <span class="section-label">06 / PROGRAMMING</span>
+        <h2>The <span>software architecture</span></h2>
+        <p>
+          The robot's operation and future digital services may consist
+          of separate systems capable of communicating with each other.
+        </p>
+      </div>
+
+      <div class="software-layout">
+        <div class="software-main reveal">
+          <div class="software-icon">⌘</div>
+          <h3>Python</h3>
+          <p>
+            The foundation for robot control, sensor management,
+            and programming the individual features.
+          </p>
+        </div>
+
+        <div class="software-side">
+          <div class="software-small reveal">
+            <span>🌐</span>
+            <div>
+              <h3>HTML / CSS</h3>
+              <p>Designing the web interface.</p>
+            </div>
+          </div>
+
+          <div class="software-small reveal">
+            <span>⚙</span>
+            <div>
+              <h3>JavaScript</h3>
+              <p>Interactive web features.</p>
+            </div>
+          </div>
+
+          <div class="software-small reveal">
+            <span>🔗</span>
+            <div>
+              <h3>Communication</h3>
+              <p>Connecting the robot with the digital interface.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="development">
+      <div class="section-heading reveal">
+        <span class="section-label">07 / CURRENT PROGRESS</span>
+        <h2>Development <span>status</span></h2>
+        <p>
+          The project is continuously evolving.
+          Current results provide the foundation for future development.
+        </p>
+      </div>
+
+      <div class="development-card reveal">
+        <div class="development-status">
+          <span class="status-dot"></span>
+          Prototype Development
+        </div>
+
+        <h3>The First Working Steps</h3>
+        <p>
+          The current experimental prototype was built using LEGO SPIKE
+          components and programmed in Python. It is already capable
+          of detecting and avoiding obstacles.
+        </p>
+
+        <div class="progress-list">
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Concept and Planning</span>
+              <span>Completed</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill complete"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>First Prototype</span>
+              <span>Completed</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill complete"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Raspberry Pi System</span>
+              <span>In Progress</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ongoing"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Final Robot</span>
+              <span>Planned</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill planned"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="progress-disclaimer">
+          The progress bars are illustrative and do not represent measured results.
+        </p>
+      </div>
+    </section>
+
+    <section class="section survey-section" id="survey">
+      <div class="survey-card reveal">
+        <div class="survey-decoration">✦</div>
+        <span class="section-label">08 / YOUR OPINION MATTERS</span>
+        <h2>Help bring <span>LUMI to life!</span></h2>
+
+        <p>
+          Understanding students' experiences, habits, and needs
+          is an important part of the development process.
+          By completing the survey, you can help ensure that the robot
+          addresses real challenges.
+        </p>
+
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdgWr-iP8YlI56cC7Wt2KdvYpMaTydU8TnahzzD977-NrYXRw/viewform?usp=header"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="primary-button"
+        >
+          Complete the Survey →
+        </a>
+
+        <div class="survey-small">
+          Thank you for taking the time to support this project! ♡
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="section-heading reveal">
+        <span class="section-label">09 / FURTHER INFORMATION</span>
+        <h2>References and <span>sources</span></h2>
+        <p>
+          Resources for exploring the educational background
+          and technological implementation of the project.
+        </p>
+      </div>
+
+      <div class="sources-list reveal">
+        <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition"
+           target="_blank" rel="noopener noreferrer">
+          <span>01</span>
+          <div>
+            <strong>Education Endowment Foundation</strong>
+            <small>Metacognition and Self-Regulated Learning</small>
+          </div>
+          <b>↗</b>
+        </a>
+
+        <a href="https://udlguidelines.cast.org/"
+           target="_blank" rel="noopener noreferrer">
+          <span>02</span>
+          <div>
+            <strong>CAST</strong>
+            <small>Universal Design for Learning Guidelines</small>
+          </div>
+          <b>↗</b>
+        </a>
+
+        <a href="https://www.raspberrypi.com/documentation/"
+           target="_blank" rel="noopener noreferrer">
+          <span>03</span>
+          <div>
+            <strong>Raspberry Pi Documentation</strong>
+            <small>Official technical documentation</small>
+          </div>
+          <b>↗</b>
+        </a>
+
+        <a href="https://www.python.org/doc/"
+           target="_blank" rel="noopener noreferrer">
+          <span>04</span>
+          <div>
+            <strong>Python Documentation</strong>
+            <small>Official Python documentation</small>
+          </div>
+          <b>↗</b>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="footer-logo">✦ PROJECT LUMI</a>
+    <p>Learn. Understand. Master. Improve.</p>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> Vastag Beáta · Project LUMI</span>
+      <span>Made with care and dedication. ♡</span>
+    </div>
+
+    <button class="footer-music" id="footerMusicButton">
+      ♫ Toggle Jazz
+    </button>
+  </footer>
+
+  <!-- PIXEL ART CAT -->
+  <div class="cursor-cat" id="cursorCat" aria-hidden="true">
+    <svg class="pixel-cat" viewBox="0 0 64 48"
+         xmlns="http://www.w3.org/2000/svg"
+         shape-rendering="crispEdges">
+      <g class="cat-tail">
+        <rect x="8" y="24" width="12" height="7" fill="#7951a8"/>
+        <rect x="5" y="18" width="9" height="8" fill="#7951a8"/>
+        <rect x="8" y="12" width="8" height="8" fill="#7951a8"/>
+        <rect x="10" y="12" width="5" height="4" fill="#f3b5d7"/>
+      </g>
+
+      <rect x="15" y="19" width="30" height="17" fill="#a77bd1"/>
+      <rect x="21" y="14" width="21" height="9" fill="#a77bd1"/>
+      <rect x="19" y="22" width="25" height="9" fill="#c69be4"/>
+
+      <rect x="38" y="8" width="17" height="17" fill="#a77bd1"/>
+      <rect x="40" y="3" width="7" height="9" fill="#a77bd1"/>
+      <rect x="50" y="3" width="7" height="9" fill="#a77bd1"/>
+      <rect x="42" y="6" width="3" height="4" fill="#f3b5d7"/>
+      <rect x="52" y="6" width="3" height="4" fill="#f3b5d7"/>
+
+      <rect x="43" y="15" width="3" height="3" fill="#292039"/>
+      <rect x="52" y="15" width="3" height="3" fill="#292039"/>
+      <rect x="48" y="19" width="3" height="2" fill="#f5a8d0"/>
+
+      <g class="cat-legs leg-front">
+        <rect x="37" y="34" width="6" height="8" fill="#7951a8"/>
+        <rect x="35" y="39" width="9" height="4" fill="#7951a8"/>
+      </g>
+
+      <g class="cat-legs leg-back">
+        <rect x="18" y="34" width="6" height="8" fill="#7951a8"/>
+        <rect x="16" y="39" width="9" height="4" fill="#7951a8"/>
+      </g>
+
+      <rect x="28" y="24" width="4" height="4" fill="#f5b5dc"/>
+    </svg>
+  </div>
+</body>
+</html>
